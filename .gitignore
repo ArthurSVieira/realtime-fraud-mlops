@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.python-version
+
+# Data & Models (do not version large raw datasets or binary artifacts in Git)
+data/raw/
+data/processed/
+mlruns/
+mlartifacts/
+*.parquet
+*.pkl
+*.joblib
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# IDEs & OS
+.vscode/
+.idea/
+.DS_Store
