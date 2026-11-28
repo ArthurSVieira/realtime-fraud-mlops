@@ -41,7 +41,7 @@ def generate_legit_transaction(
         merchant = domestic_merchants[int(rng.integers(0, len(domestic_merchants)))]
     else:
         merchant = foreign_merchants[int(rng.integers(0, len(foreign_merchants)))]
-        amount = round(amount * rng.uniform(2.0, 5.0),2)
+        amount = round(amount * rng.uniform(2.0, 5.0), 2)
     return build_tx(card, merchant, amount, ts, 0, None, rng)
 
 
@@ -72,11 +72,11 @@ def generate_impossible_travel(
         build_tx(
             card,
             merchant,
-            round(amount * rng.integers(2, 6),2),
+            round(amount * rng.integers(2, 6), 2),
             start_ts + timedelta(minutes=int(rng.integers(5, 20))),
             1,
             "impossible_travel",
-            rng
+            rng,
         )
     )
     return it_list
@@ -99,7 +99,7 @@ def generate_subtle_fraud(card, domestic_merchants, ts, rng) -> LabeledTransacti
     return build_tx(
         card,
         domestic_merchants[int(rng.integers(0, len(domestic_merchants)))],
-        round(card.avg_ticket * rng.uniform(1.5, 3.0),2),
+        round(card.avg_ticket * rng.uniform(1.5, 3.0), 2),
         ts,
         1,
         "subtle_fraud",
