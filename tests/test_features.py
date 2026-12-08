@@ -66,15 +66,11 @@ def test_offline_features_no_data_leakage(tmp_path):
     assert df["tx_count_5m"].iloc[0] == 0
     assert df["amount_sum_1h"].iloc[0] == pytest.approx(0.0)
 
-
     assert df["tx_count_5m"].iloc[1] == 1
     assert df["amount_sum_1h"].iloc[1] == pytest.approx(50.0)
-
 
     assert df["tx_count_5m"].iloc[2] == 2
     assert df["amount_sum_1h"].iloc[2] == pytest.approx(150.0)
     assert df["is_different_country"].iloc[2] == 1
     assert df["is_ecommerce"].iloc[2] == 1
     assert df["speed_kmh"].iloc[2] > 10000
-
- 

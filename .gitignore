@@ -12,6 +12,8 @@ data/raw/
 data/processed/
 mlruns/
 mlartifacts/
+mlflow.db
+*.db
 *.parquet
 *.pkl
 *.joblib

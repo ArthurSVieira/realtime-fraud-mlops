@@ -89,4 +89,8 @@ if __name__ == "__main__":
     print(f"Shape final: {df.shape}")
     print(f"Nulos nas features:\n{df.isna().sum()[df.isna().sum() > 0]}")
     print("\nMédia de tx_count_5m e speed_kmh por fraud_type:")
-    print(df.groupby("fraud_type", dropna=False)[["tx_count_5m", "speed_kmh", "amount_to_avg_ticket_ratio"]].mean())
+    print(
+        df.groupby("fraud_type", dropna=False)[
+            ["tx_count_5m", "speed_kmh", "amount_to_avg_ticket_ratio"]
+        ].mean()
+    )
